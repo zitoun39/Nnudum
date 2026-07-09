@@ -1,0 +1,373 @@
+/* ================================================================
+   NUDUM GATEWAY — Global Styles & Design Tokens
+   Source of truth: nudum-public-gateway-spec.md §5.2
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Almarai:wght@400;700;800&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---- Design Tokens ------------------------------------------- */
+:root {
+  /* خلفيات */
+  --bg-deep:        #0A1128;
+  --bg-panel:       #101A3D;
+  --panel-border:   #24305E;
+  --core-band:      #16214A;
+  --public-band:    #0A2540;
+
+  /* نصوص */
+  --text-main:      #EEF1F9;
+  --text-muted:     #8C96BE;
+
+  /* هوية نُظُم والتشديد */
+  --gold:           #E8A33D;
+  --gold-glow:      #F7C878;
+
+  /* ===== ألوان الهوية الرسمية — مصدر الحقيقة: nudum-public-gateway-spec.md §5.2 ===== */
+  --nudum-core:     #10658A;  /* نُظُم    — الهوية الأم (شبكة سداسيات) */
+  --mahattati:      #216FA0;  /* محطتي   — أزرق (عدّاد + قطرة ماء) */
+  --jawdati:        #2F8755;  /* جودتي   — أخضر (دورق مخبري + صح) */
+  --archivi:        #B7840F;  /* أرشيفي  — ذهبي/كهرماني (طبقات مستندات) */
+  --mawaridi:       #6B4C9A;  /* موردي   — بنفسجي عميق (مُستنتج مؤقتًا) */
+
+  /* حالات */
+  --danger:         #F0524A;
+  --ok:             #3FCF8E;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+}
+
+/* ---- Resets & Base ------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* RTL default — Arabic */
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: 'Almarai', 'Cairo', system-ui, sans-serif;
+}
+
+/* LTR — English / French */
+[dir="ltr"] body,
+[dir="ltr"] {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---- Typography ---------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+/* ---- Product Teaser Card (§5.4 exact spec) ------------------- */
+.teaser-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: rgba(10, 17, 40, 0.6);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  text-align: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.teaser-card:hover {
+  transform: translateY(-4px);
+}
+
+.teaser-card h5 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.teaser-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.teaser-card__cta {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text-muted);
+  margin-top: auto;
+  transition: color 0.15s ease;
+}
+
+/* Per-product hover colors */
+.teaser-card--mahattati:hover {
+  border-color: var(--mahattati);
+  box-shadow: 0 0 24px rgba(33, 111, 160, 0.25);
+}
+.teaser-card--mahattati:hover .teaser-card__cta { color: var(--mahattati); }
+
+.teaser-card--jawdati:hover {
+  border-color: var(--jawdati);
+  box-shadow: 0 0 24px rgba(47, 135, 85, 0.25);
+}
+.teaser-card--jawdati:hover .teaser-card__cta { color: var(--jawdati); }
+
+.teaser-card--archivi:hover {
+  border-color: var(--archivi);
+  box-shadow: 0 0 24px rgba(183, 132, 15, 0.25);
+}
+.teaser-card--archivi:hover .teaser-card__cta { color: var(--archivi); }
+
+.teaser-card--mawaridi:hover {
+  border-color: var(--mawaridi);
+  box-shadow: 0 0 24px rgba(107, 76, 154, 0.3);
+}
+.teaser-card--mawaridi:hover .teaser-card__cta { color: var(--mawaridi); }
+
+/* ---- Utility classes ----------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.section--sm {
+  padding-block: var(--space-7);
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ---- Animated gradient band ---------------------------------- */
+.hero-band {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    rgba(33, 109, 161, 0.15) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ---- Grid utilities ------------------------------------------ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-5);
+}
+
+/* ---- Button base -------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 12px 28px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--gold);
+  color: #0A1128;
+}
+.btn--primary:hover {
+  background: var(--gold-glow);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(232, 163, 61, 0.3);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--panel-border);
+}
+.btn--outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ---- Badge -------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(232, 163, 61, 0.1);
+  border: 1px solid rgba(232, 163, 61, 0.3);
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.03em;
+}
+
+/* ---- Stat item ----------------------------------------------- */
+.stat-item {
+  text-align: center;
+}
+.stat-item__value {
+  font-family: 'Cairo', monospace;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-item__label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
+/* ---- Product logo avatar ------------------------------------ */
+.product-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  margin-inline: auto;
+}
+
+/* ---- Panel card --------------------------------------------- */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+}
+
+.showcase-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.showcase-card--mahattati:hover {
+  border-color: var(--mahattati);
+  box-shadow: 0 0 20px rgba(33, 111, 160, 0.2);
+}
+.showcase-card--jawdati:hover {
+  border-color: var(--jawdati);
+  box-shadow: 0 0 20px rgba(47, 135, 85, 0.2);
+}
+.showcase-card--archivi:hover {
+  border-color: var(--archivi);
+  box-shadow: 0 0 20px rgba(183, 132, 15, 0.2);
+}
+.showcase-card--mawaridi:hover {
+  border-color: var(--mawaridi);
+  box-shadow: 0 0 20px rgba(107, 76, 154, 0.2);
+}
+
+/* ---- Scroll fadeIn animation -------------------------------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.6s ease both;
+}
+
+/* ---- Glow dot decoration ------------------------------------ */
+.glow-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ---- Responsive --------------------------------------------- */
+@media (max-width: 768px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+  .section {
+    padding-block: var(--space-7);
+  }
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}

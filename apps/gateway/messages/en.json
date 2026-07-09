@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "products": "Products",
+    "pricing": "Pricing",
+    "about": "About",
+    "blog": "Blog",
+    "login": "Sign In",
+    "register": "Get Started Free"
+  },
+  "hero": {
+    "badge": "Industrial & Water Facility Management Platform",
+    "headline": "An Integrated System for Managing Your Industrial & Water Facilities",
+    "subheadline": "Four independent products. One ecosystem. Full control.",
+    "cta_primary": "Get Started Free",
+    "cta_secondary": "Explore Products",
+    "stats_facilities": "Active Facilities",
+    "stats_uptime": "Uptime",
+    "stats_countries": "Countries"
+  },
+  "products": {
+    "title": "Our Products",
+    "subtitle": "Each product is fully independent — subscribe to what you need",
+    "mahattati": {
+      "name": "Mahattati",
+      "tagline": "Smart Management for Treatment Plants",
+      "description": "A comprehensive platform for managing operations in water treatment plants and industrial facilities — from real-time monitoring to maintenance scheduling.",
+      "cta": "Explore Mahattati"
+    },
+    "jawdati": {
+      "name": "Jawdati",
+      "tagline": "Quality Control with Lab-Grade Precision",
+      "description": "An integrated quality and reliability management system for industrial environments — sample tracking, result analysis, and quality certificate management.",
+      "cta": "Explore Jawdati"
+    },
+    "archivi": {
+      "name": "Archivi",
+      "tagline": "Smart Archiving — Never Lose a Document",
+      "description": "Engineering and operational document management system — instant search, versioning, and digital approval workflows.",
+      "cta": "Explore Archivi"
+    },
+    "mawaridi": {
+      "name": "Mawaridi",
+      "tagline": "B2B Marketplace for Industrial Supplies",
+      "description": "A commercial platform connecting suppliers of chemicals, desalination equipment, and lab supplies with industrial facility buyers.",
+      "cta": "Visit Mawaridi"
+    }
+  },
+  "footer": {
+    "tagline": "An integrated system for managing industrial and water facilities.",
+    "products": "Products",
+    "company": "Company",
+    "about": "About Us",
+    "blog": "Blog",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "rights": "All rights reserved"
+  },
+  "auth": {
+    "redirecting": "Redirecting...",
+    "register_redirect": "You will be redirected to the registration page",
+    "login_redirect": "You will be redirected to the login page"
+  },
+  "product_page": {
+    "back": "Back to Home",
+    "get_started": "Get Started",
+    "learn_more": "Learn More",
+    "features": "Key Features",
+    "why": "Why",
+    "plans": "Subscription Plans",
+    "free": "Free",
+    "professional": "Professional",
+    "enterprise": "Enterprise",
+    "month": "month",
+    "contact_sales": "Contact Sales"
+  },
+  "pricing": {
+    "title": "Transparent Pricing, No Surprises",
+    "subtitle": "Subscribe to the product you need. Add another when you're ready.",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "save": "Save 20%",
+    "get_started": "Get Started",
+    "contact": "Contact Us"
+  },
+  "about": {
+    "title": "About Us",
+    "subtitle": "Nudum — Building tools that empower Arab industry to manage facilities with high efficiency.",
+    "mission": "Our Mission",
+    "mission_text": "Digitizing the operations of industrial and water facility management with practical, simple, and scalable tools — designed for the Arab environment.",
+    "vision": "Our Vision",
+    "vision_text": "To be the reference platform for industrial facility management in the Arab world by 2030."
+  }
+}

@@ -1,73 +1,94 @@
 # AGENTS.md — Nudum Platform
 
-> **Read this file before writing, editing, or generating any code in this repository.**
-> This applies to every AI agent (Antigravity, Claude, or any other tool) and every human contributor.
+> Read before writing or editing any code in this repository.
 
 ## What Nudum Is
 
-Nudum is a multilingual (Ar/En/Fr) modular SaaS platform for managing industrial, water, and utility facility operations. It ships as a PWA and Android app. It is **sector-agnostic**: any industrial, water/utility, energy, or desalination organization is a valid client — never assume or hardcode a specific real company name in mock data, seeds, examples, or documentation (see `docs/04-architecture/architecture-principles.md`, Lessons Learned).
+Multilingual (Ar/En/Fr) modular SaaS platform for industrial, water, and utility facility operations. Ships as PWA and Android app. **Sector-agnostic** — never hardcode a real company name in mock data, seeds, or docs. Use `demo_tenant_*` style data.
 
 ## Source of Truth
 
 | Topic | File |
 |---|---|
 | Architecture rules (binding, 24 principles) | `docs/04-architecture/architecture-principles.md` |
-| Design tokens, components, accessibility | `docs/DESIGN_SYSTEM.md` |
-| Individual technical decisions | `docs/11-adr/ADR-XXXX-*.md` |
+| Technical decisions | `docs/11-adr/ADR-*.md` |
+| Design tokens (partial, WIP) | `apps/gateway/app/globals.css` |
+| Shared Tailwind config | `packages/config/tailwind.config.js` |
 
-If anything below ever contradicts `architecture-principles.md`, the principles file wins — update this table, don't silently diverge.
+`architecture-principles.md` wins if anything below contradicts it.
 
-## Non-Negotiable Rules
+## Architecture Rules
 
-1. **Product Ecosystem, not a monolith.** Nudum is five independent products sharing only account, identity, and Core Platform: **محطتي (Mahattati)**, **جودتي (Jawdati — always this exact spelling)**, **أرشيفي (Archivi)**, **موردي (Mawaridi)**, plus the Core **Marketplace/Shell**. Each has its own `apps/<product>-api` + `apps/<product>-web`, its own `package.json`, its own Dockerfile, its own CI workflow, its own subdomain. Never merge two products into one `AppModule`, one router, or one Docker image. Full detail: Principle 3.
-2. **Public is an auth state, not a hosting location.** A product's public pages live inside that product's own app, not inside the root Public Gateway. Principle 24.
-3. **Feature-to-product boundary.** If a new capability could be sold and versioned on its own, it is a new product — never a page bolted onto the Shell. Principle 22.
-4. **No secrets in source.** Ever. Environment variables or a secrets manager only. (A hardcoded JWT secret in an earlier prototype is documented as a cautionary lesson — do not repeat it.)
-5. **No real company names in mock/demo data.** Use generic `demo_tenant_*` style data only.
-6. **Antigravity IDE compatibility.** Prefer standard Node/TypeScript tooling (pnpm, Turborepo, NestJS, Vite/React) that runs cleanly from a terminal — avoid anything requiring an unusual local toolchain.
+1. **Product ecosystem, not a monolith.** Five independent products sharing only account, identity, and Core Platform: **محطتي (Mahattati)**, **جودتي (Jawdati — exact spelling)**, **أرشيفي (Archivi)**, **موردي (Mawaridi)**, plus **Gateway/Marketplace**. Each product has its own `apps/<product>-api` + `apps/<product>-web`, own `package.json`, own Dockerfile, own subdomain. Never merge two products into one module, router, or image. (Principle 3.)
+2. **Public is an auth state, not a hosting location.** Public pages live inside each product's own app, not in the Gateway. (Principle 24.)
+3. **Feature-to-product boundary.** If a capability could be sold and versioned independently, it is a new product — never a page bolted onto the Gateway. (Principle 22.)
+4. **No secrets in source.** Environment variables or secrets manager only.
 
-## Tech Stack (current)
+## What Exists vs What's Scaffold
 
-| Layer | Choice | ADR |
+| App | Stack | Status |
 |---|---|---|
-| Monorepo tooling | pnpm workspaces + Turborepo | ADR-0001 |
-| Backend (per product) | NestJS + TypeScript | — |
-| Frontend (per product) | React + Vite | — |
-| Database | PostgreSQL, schema-per-tenant | — |
-| Cache | Redis | — |
-| Auth | JWT (Core-issued) + short-lived SSO tokens for product handoff | — |
-| Payments | SATIM / Chargily (local), Stripe planned (international) | — |
+| `apps/core-api` | NestJS + TypeORM + PostgreSQL | **Built** — auth (register/verify/login/JWT), entitlements, billing abstraction (SATIM/Chargily stubs + webhook), migration |
+| `apps/gateway` | Next.js 14 App Router + `next-intl` + Tailwind | **Built** — marketing pages, locale switcher (ar/en/fr), product teasers, auth redirect pages |
+| `packages/api-client` | Axios | **Built** — typed client with auth interceptor, pre-configured per-product instances |
+| `packages/entitlements-client` | Depends on api-client | **Built** — `EntitlementGuard` class |
+| `packages/config` | tsconfig, tailwind, postcss | **Built** — shared base configs |
+| `packages/ui-kit` | Radix UI deps declared | **Minimal** — only `cn()` helper exists, no components built yet |
+| `apps/core-web` | React + Vite | **Scaffold only** — no source code |
+| `apps/mahattati-*` | NestJS / React + Vite | **Scaffold only** — empty src |
+| `apps/jawdati-*` | NestJS / React + Vite | **Scaffold only** — empty src |
+| `apps/archivi-*` | NestJS / React + Vite | **Scaffold only** — empty src |
+| `docs/DESIGN_SYSTEM.md` | — | **Does not exist yet** (referenced in AGENTS.md but not created) |
+| `.github/workflows/` | — | **Empty** — no CI/CD pipelines exist yet |
+
+## Key Commands
+
+```bash
+# Install (pnpm 9 required)
+pnpm install
+
+# Run everything in dev mode
+pnpm dev
+
+# Run a single app
+pnpm --filter @nudum/gateway dev        # Next.js gateway on :3010
+pnpm --filter @nudum/core-api dev        # NestJS core-api on :4000
+
+# Build / lint / test all
+pnpm build
+pnpm lint
+pnpm test
+
+# Core-API migrations (TypeORM, CommonJS ts-node)
+pnpm --filter @nudum/core-api migration:run
+pnpm --filter @nudum/core-api migration:generate
+```
+
+**Port conventions** (from `.env.example`): core-api=4000, mahattati-api=4001, jawdati-api=4002, archivi-api=4003, gateway=3010.
 
 ## Repository Layout
 
 ```
-apps/
-  core-api/        core-web/        ← Auth, Entitlements, Billing, Marketplace/Shell
-  mahattati-api/    mahattati-web/  ← independent product
-  jawdati-api/      jawdati-web/    ← independent product
-  archivi-api/      archivi-web/    ← independent product
-  (mawaridi-api/    mawaridi-web/   ← added when this product starts)
-packages/
-  api-client/       shared typed client for calling product/Core APIs
-  ui-kit/           shared design-system components (see docs/DESIGN_SYSTEM.md)
-  entitlements-client/  shared EntitlementGuard used by every product API
-  config/           shared tsconfig/eslint/tailwind base configs
+apps/            — 9 apps (1 built NestJS, 1 built Next.js, 7 scaffolds)
+packages/        — 4 shared packages (3 with code, ui-kit is minimal)
+nudum-new/       — stale/alternate scaffold copy — do not edit; may be out of sync
 docs/
   04-architecture/  architecture-principles.md
-  11-adr/           ADR-0001, ADR-0002, ...
-  DESIGN_SYSTEM.md
+  11-adr/           ADR-0001 only (more pending)
 ```
 
-## Build Order (do not build out of this order)
+## Migration Quirk
 
-1. Monorepo scaffolding (this file + workspace config) — done.
-2. `core-api` / `core-web`: Auth + Entitlements + Billing stub only. Nothing else.
-3. One reference product end-to-end (Mahattati first) — API + Web + Docker + CI.
-4. Extract `packages/api-client` and `packages/ui-kit` from what Mahattati actually needed (not before).
-5. Replicate the pattern to Jawdati and Archivi.
-6. Marketplace / Public Gateway (teaser pages linking to each product, per Principle 24).
-7. Mawaridi (freemium entitlement model — see Principle 23).
-8. Infrastructure hardening (Kubernetes, advanced CI/CD) — last, once something real is deployed.
+core-api uses `typeorm-ts-node-commonjs` (not `typeorm` directly) for migrations because its tsconfig emits CommonJS. If the DataSource path breaks, verify `src/database/data-source.ts` exports a `dataSource` or `AppDataSource` const.
+
+## Build Order (do not build out of order)
+
+1. ✅ Monorepo scaffold + core-api auth/entitlements/billing
+2. ⬜ Mahattati end-to-end (API + Web + Docker + CI) — **next step**
+3. ⬜ Extract `api-client` and `ui-kit` from Mahattati needs (not before)
+4. ⬜ Jawdati, Archivi replicate the pattern
+5. ⬜ Mawaridi (freemium — `EntitlementsService.grantMawaridiFreeTier()` already exists)
+6. ⬜ CI/CD pipelines (none exist yet)
 
 ## When In Doubt
 

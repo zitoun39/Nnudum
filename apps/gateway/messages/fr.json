@@ -1,0 +1,95 @@
+{
+  "nav": {
+    "products": "Produits",
+    "pricing": "Tarifs",
+    "about": "À propos",
+    "blog": "Blog",
+    "login": "Connexion",
+    "register": "Commencer gratuitement"
+  },
+  "hero": {
+    "badge": "Plateforme de gestion des installations industrielles et hydrauliques",
+    "headline": "Un Système Intégré pour Gérer vos Installations Industrielles et Hydrauliques",
+    "subheadline": "Quatre produits indépendants. Un écosystème. Contrôle total.",
+    "cta_primary": "Commencer gratuitement",
+    "cta_secondary": "Explorer les produits",
+    "stats_facilities": "Installations actives",
+    "stats_uptime": "Disponibilité",
+    "stats_countries": "Pays"
+  },
+  "products": {
+    "title": "Nos Produits",
+    "subtitle": "Chaque produit est totalement indépendant — abonnez-vous à ce dont vous avez besoin",
+    "mahattati": {
+      "name": "Mahattati",
+      "tagline": "Gestion intelligente des stations de traitement",
+      "description": "Une plateforme complète pour gérer les opérations des stations de traitement des eaux et installations industrielles — de la surveillance en temps réel à la planification de la maintenance.",
+      "cta": "Explorer Mahattati"
+    },
+    "jawdati": {
+      "name": "Jawdati",
+      "tagline": "Contrôle qualité avec précision de laboratoire",
+      "description": "Système intégré de gestion de la qualité et de la fiabilité pour environnements industriels — suivi des échantillons, analyse des résultats, gestion des certificats qualité.",
+      "cta": "Explorer Jawdati"
+    },
+    "archivi": {
+      "name": "Archivi",
+      "tagline": "Archivage intelligent — ne perdez plus aucun document",
+      "description": "Système de gestion des documents techniques et opérationnels — recherche instantanée, versioning et flux d'approbation numérique.",
+      "cta": "Explorer Archivi"
+    },
+    "mawaridi": {
+      "name": "Mawaridi",
+      "tagline": "Marketplace B2B pour fournitures industrielles",
+      "description": "Plateforme commerciale connectant les fournisseurs de produits chimiques, équipements de dessalement et fournitures de laboratoire avec les acheteurs des installations industrielles.",
+      "cta": "Visiter Mawaridi"
+    }
+  },
+  "footer": {
+    "tagline": "Un système intégré pour la gestion des installations industrielles et hydrauliques.",
+    "products": "Produits",
+    "company": "Entreprise",
+    "about": "À propos",
+    "blog": "Blog",
+    "contact": "Contact",
+    "legal": "Légal",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "rights": "Tous droits réservés"
+  },
+  "auth": {
+    "redirecting": "Redirection en cours...",
+    "register_redirect": "Vous serez redirigé vers la page d'inscription",
+    "login_redirect": "Vous serez redirigé vers la page de connexion"
+  },
+  "product_page": {
+    "back": "Retour à l'accueil",
+    "get_started": "Commencer",
+    "learn_more": "En savoir plus",
+    "features": "Fonctionnalités clés",
+    "why": "Pourquoi",
+    "plans": "Plans d'abonnement",
+    "free": "Gratuit",
+    "professional": "Professionnel",
+    "enterprise": "Entreprise",
+    "month": "mois",
+    "contact_sales": "Contacter les ventes"
+  },
+  "pricing": {
+    "title": "Tarifs transparents, sans surprises",
+    "subtitle": "Abonnez-vous au produit dont vous avez besoin. Ajoutez-en un autre quand vous êtes prêt.",
+    "monthly": "Mensuel",
+    "annual": "Annuel",
+    "save": "Économisez 20%",
+    "get_started": "Commencer",
+    "contact": "Nous contacter"
+  },
+  "about": {
+    "title": "À propos de nous",
+    "subtitle": "Nudum — Des outils qui permettent à l'industrie arabe de gérer ses installations avec une haute efficacité.",
+    "mission": "Notre mission",
+    "mission_text": "Numériser les opérations de gestion des installations industrielles et hydrauliques avec des outils pratiques, simples et évolutifs — conçus pour l'environnement arabe.",
+    "vision": "Notre vision",
+    "vision_text": "Être la plateforme de référence pour la gestion des installations industrielles dans le monde arabe d'ici 2030."
+  }
+}

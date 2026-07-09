@@ -31,3 +31,10 @@ pnpm-debug.log*
 
 # Database
 *.sqlite
+
+# Custom/Temporary Ignores
+nudum-new/
+*.zip
+*.png
+!apps/gateway/public/logos/*.png
+
